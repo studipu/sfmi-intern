@@ -1,0 +1,8 @@
+sentence-transformers>=3.3.0
+pytrec_eval-terrier>=0.5.6   # import pytrec_eval (graded NDCG, relevance_level)
+faiss-cpu>=1.7               # GPU면 faiss-gpu
+rank-bm25>=0.2
+torch>=2.1
+numpy>=1.24
+pyyaml>=6.0
+pytest>=7.0

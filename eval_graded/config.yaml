@@ -1,0 +1,36 @@
+# graded 평가 파이프라인 설정
+# build_qrels.py --config eval_graded/config.yaml
+# evaluate.py    --config eval_graded/config.yaml
+
+# ── 입출력 ──────────────────────────────────
+input_csv: data/train_triplets.csv
+corpus_extra: null            # 외부 청크 풀(id,text) 추가 시 경로. 기본은 CSV에서 구축
+corpus_id_col: id
+corpus_text_col: passage
+out_dir: eval_graded/out
+
+# ── 모델 ────────────────────────────────────
+model: BAAI/bge-m3                       # qrels 후보 dense 마이너
+cross_encoder: BAAI/bge-reranker-v2-m3   # 등급 채점
+models:                                  # evaluate.py 비교 대상(base vs 파인튜닝)
+  - BAAI/bge-m3
+  - bge-m3-insurance/final
+
+# ── 후보 풀 ─────────────────────────────────
+dense_topn: 100
+bm25_topn: 100
+
+# ── 등급 임계값(3/2/1/0) ────────────────────
+t_high: 0.70          # CE(리랭커) >= t_high → 등급2(사실상 정답)
+t_mid: 0.40           # t_mid <= CE < t_high → 등급1(부분 관련)
+same_term_floor: 0    # >0 이면 같은 term 문서 최소 등급 보장(FN-safety). 0=순수 CE
+
+# ── 평가 ────────────────────────────────────
+topk: 100
+batch_size: 64
+use_faiss: true
+
+# ── 옵션 ────────────────────────────────────
+llm_judge: 0          # >0 이면 샘플 N개 LLM 캘리브레이션(스텁)
+dry_run: false
+limit: null
