@@ -15,6 +15,8 @@ __pycache__/
 # 코퍼스·쿼리셋 1.8GB
 data/
 *.pdf
+# 사내 업무보고 (바이너리)
+*.pptx
 
 # ── 청킹 산출물 ──
 chunks.jsonl
