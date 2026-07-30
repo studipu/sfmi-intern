@@ -1,0 +1,35 @@
+# ── 파이썬 ──
+.venv/
+__pycache__/
+*.py[cod]
+
+# ── OS · 에디터 · 도구 상태 ──
+.DS_Store
+~$*
+.omc/
+.claude/
+
+# ── 원본 자료 (대용량, 저장소 밖에서 관리) ──
+# 약관 PDF 원본 1.5GB
+판매중_최신상품/
+# 코퍼스·쿼리셋 1.8GB
+data/
+*.pdf
+
+# ── 청킹 산출물 ──
+chunks.jsonl
+chunks/
+test/chunks*.jsonl
+test/nested_tables.csv
+
+# ── 평가 산출물 ──
+eval_graded/out_*/
+error_analysis_*.csv
+error_analysis_*.xlsx
+*_report.txt
+eval_from_saved_metrics.json
+training_curve*.png
+
+# ── 모델 산출물 ──
+bge-m3-insurance-*/
+*.zip
