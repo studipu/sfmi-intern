@@ -1,0 +1,6 @@
+boto3
+numpy
+sentence-transformers>=5.6.1
+streamlit
+torch
+transformers
